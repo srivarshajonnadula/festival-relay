@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festival Relay: Lights of the World</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div id="game-container">
+
+    <main>
+
+      <!-- INTRO STORY SCREEN -->
+      <section id="intro-screen">
+        <div class="intro-sky">
+
+          <div class="opening-title">
+            <h1>FESTIVAL RELAY</h1>
+            <p>LIGHTS OF THE WORLD</p>
+            <span>ONE SPARK. FOUR FESTIVALS. ONE MISSION.</span>
+          </div>
+
+          <div class="eclipse"></div>
+
+          <div class="city">
+
+            <div class="building building-one">
+              <div class="windows">
+                <i></i><i></i><i></i>
+                <i></i><i></i><i></i>
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div class="building building-two">
+              <div class="windows">
+                <i></i><i></i><i></i>
+                <i></i><i></i><i></i>
+                <i></i><i></i><i></i>
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div class="building building-three">
+              <div class="windows">
+                <i></i><i></i><i></i>
+                <i></i><i></i><i></i>
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div class="building building-four">
+              <div class="windows">
+                <i></i><i></i><i></i>
+                <i></i><i></i><i></i>
+                <i></i><i></i><i></i>
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div class="building building-five">
+              <div class="windows">
+                <i></i><i></i><i></i>
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="ground-glow"></div>
+          <div class="intro-overlay"></div>
+
+          <div class="intro-content">
+
+            <span class="story-label">A WORLD WITHOUT LIGHT</span>
+
+            <h2 class="disaster-title">
+              THE WINTER ECLIPSE
+            </h2>
+
+            <p class="story-text">
+              One night, a mysterious eclipse swallowed
+              the lights of every festival.
+            </p>
+
+            <p class="story-text second-text">
+              Diwali fell silent. The city disappeared
+              into darkness.
+            </p>
+
+            <p class="mission-text">
+              You are the SPARK COURIER.
+              Restore the festival lights and bring
+              the world back to life!
+            </p>
+
+            <button id="startButton">
+              PLAY GAME <span>➜</span>
+            </button>
+
+            <p class="bottom-hint">
+              YOUR JOURNEY BEGINS NOW
+            </p>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- GAME SCREEN -->
+      <section id="game-screen">
+
+        <!-- GAME HUD -->
+        <div id="game-hud">
+
+          <!-- ROW 1: STAGE, TIMER, PROGRESS -->
+          <div class="hud-row">
+            <span id="stageTitle">DIWALI</span>
+            <span id="timer">00:00.0</span>
+            <span id="progress">0/4 LIGHTS</span>
+          </div>
+
+          <!-- ROW 2: GAME STATUS -->
+          <div class="hud-row">
+            <span id="ruleChip">Shift: Dim your flame</span>
+            <span id="tensionMeter">Tension: 0%</span>
+            <span id="cooldown">E: Ready</span>
+            <span id="bestTime">Best: --:--.-</span>
+          </div>
+
+          <!-- ROW 3: OPTIONS -->
+          <div class="hud-row hud-options">
+            <button id="soundButton">Sound: ON</button>
+            <button id="motionButton">Motion: ON</button>
+            <button id="pauseButton">PAUSE</button>
+          </div>
+
+        </div>
+
+        <!-- GAME CANVAS -->
+        <canvas
+          id="gameCanvas"
+          width="900"
+          height="500">
+        </canvas>
+
+        <!-- MOBILE CONTROLS -->
+        <div id="mobile-controls">
+
+          <div class="move-controls">
+            <button id="leftBtn">◀</button>
+            <button id="rightBtn">▶</button>
+          </div>
+
+          <div class="action-controls">
+            <button id="jumpBtn">JUMP</button>
+            <button id="dimBtn">DIM</button>
+            <button id="interactBtn">E</button>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Restore the light. Unite the festivals.</p>
+    </footer>
+
+  </div>
+
+  <script type="module" src="./src/engine.js"></script>
+
+</body>
+</html>
