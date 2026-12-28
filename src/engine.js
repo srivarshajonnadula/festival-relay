@@ -2166,7 +2166,33 @@ function drawVictoryScreen() {
     w / 2,
     356
   );
+  // REPLAY AND EXIT BUTTONS
+  const buttonY = h - 95;
+  const buttonW = 150;
+  const buttonH = 44;
+  const replayX = w / 2 - 160;
+  const exitX = w / 2 + 10;
 
+  ctx.textAlign = "center";
+  ctx.font = "bold 16px Arial";
+
+  // Replay button
+  ctx.fillStyle = "#ffd166";
+  ctx.beginPath();
+  ctx.roundRect(replayX, buttonY, buttonW, buttonH, 10);
+  ctx.fill();
+
+  ctx.fillStyle = "#22264d";
+  ctx.fillText("REPLAY", replayX + buttonW / 2, buttonY + 28);
+
+  // Exit button
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.roundRect(exitX, buttonY, buttonW, buttonH, 10);
+  ctx.fill();
+
+  ctx.fillStyle = "#22264d";
+  ctx.fillText("EXIT", exitX + buttonW / 2, buttonY + 28);
   // Final time
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 17px Arial";
@@ -2177,3 +2203,75 @@ function drawVictoryScreen() {
     480
   );
 }
+// ==========================================
+// VICTORY SCREEN BUTTON ACTIONS
+// ==========================================
+
+canvas.addEventListener("click", event => {
+  if (!sankrantiComplete || gameStage !== "sankranti") return;
+
+  const rect = canvas.getBoundingClientRect();
+
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+
+  const mouseX = (event.clientX - rect.left) * scaleX;
+  const mouseY = (event.clientY - rect.top) * scaleY;
+
+  const buttonY = canvas.height - 95;
+  const buttonW = 150;
+  const buttonH = 44;
+
+  const replayX = canvas.width / 2 - 160;
+  const exitX = canvas.width / 2 + 10;
+
+  // REPLAY
+  if (
+    mouseX >= replayX &&
+    mouseX <= replayX + buttonW &&
+    mouseY >= buttonY &&
+    mouseY <= buttonY + buttonH
+  ) {
+    gameStarted = false;
+    isPaused = false;
+
+    if (startButton) {
+      startButton.click();
+    }
+
+    return;
+  }
+
+    // EXIT - Return to intro screen
+  if (
+    mouseX >= exitX &&
+    mouseX <= exitX + buttonW &&
+    mouseY >= buttonY &&
+    mouseY <= buttonY + buttonH
+  ) {
+    gameStarted = false;
+    isPaused = false;
+    runFinished = false;
+    sankrantiComplete = false;
+    lastFrameTime = 0;
+
+    if (gameScreen) {
+      gameScreen.style.display = "none";
+    }
+
+    if (introScreen) {
+      introScreen.style.display = "block";
+    }
+
+    if (pauseButton) {
+      pauseButton.textContent = "PAUSE";
+    }
+
+    if (startButton) {
+      startButton.textContent = "START GAME";
+    }
+
+    return;
+  }
+  }
+);
